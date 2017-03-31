@@ -2,6 +2,13 @@
 Pothos LiquidDSP Toolkit
 ============================================
 
+**Note:** This is presently a work in progress,
+we are adding blocks and structuring the project.
+Early testers and contributors are welcome.
+The project is structured around yaml files
+for liquid blocks, and its easy to add and extend for new blocks:
+https://github.com/pothosware/PothosLiquidDSP/tree/master/blocks
+
 This toolkit wraps Pothos blocks around the Liquid DSP library.
 Blocks are generated from the liquid DSP include header
 and a file describing the available functions and parameters.
