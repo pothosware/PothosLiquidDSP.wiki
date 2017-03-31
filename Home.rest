@@ -1,0 +1,10 @@
+============================================
+Pothos LiquidDSP Toolkit
+============================================
+
+This toolkit wraps Pothos blocks around the Liquid DSP library.
+Blocks are generated from the liquid DSP include header
+and a file describing the available functions and parameters.
+Learn more: http://liquidsdr.org/
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosLiquidDSP/images/pothos-liquid.png
