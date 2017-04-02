@@ -9,9 +9,59 @@ The project is structured around yaml files
 for liquid blocks, and its easy to add and extend for new blocks:
 https://github.com/pothosware/PothosLiquidDSP/tree/master/blocks
 
+.. contents:: This project builds Pothos bindings for LiquidDSP cores.
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+Introduction
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
 This toolkit wraps Pothos blocks around the Liquid DSP library.
-Blocks are generated from the liquid DSP include header
-and a file describing the available functions and parameters.
-Learn more: http://liquidsdr.org/
+Learn more about capabilities on the `LiquidDSP documentation`_ page.
+
+.. _`LiquidDSP documentation`: http://liquidsdr.org/doc/
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosLiquidDSP/images/pothos-liquid.png
+
+-----------------------------------------
+How it works
+-----------------------------------------
+
+The PothosLiquidDSP contains a set of `YAML files`_ which describe processing blocks in terms of their API calls found in the liquid.h header. A python utility called `LiquidBlocksGen.py`_ scans the YAML sources and liquid.h header to extract functions and data types which it uses to generate block wrappers. Block descriptions are generated as well so blocks can be used graphically. Each YAML file results in a readable C++ source in the build directory. 
+
+.. _`YAML files`: https://github.com/pothosware/PothosLiquidDSP/tree/master/blocks
+.. _`LiquidBlocksGen.py`: https://github.com/pothosware/PothosLiquidDSP/blob/master/LiquidBlocksGen.py
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+Installation
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The build for PothosLiquidDSP is basically standard CMake project for Pothos toolkits.
+In addition to installing the LiquidDSP library, the build will also need
+some additional python modules used for parsing the liquid.h header,
+and generating the sources which wrap the LiquidDSP API calls.
+
+-----------------------------------------
+Build requirements
+-----------------------------------------
+
+* Build and install LiquidDSP library: https://github.com/jgaeddert/liquid-dsp/blob/master/README.md
+* Python PLY, YAML, MAKO modules are an additional runtime requirement for LiquidBlocksGen.py.
+
+::
+
+    #Ubuntu apt-get install instructions for additional requirements
+    sudo apt-get install python-ply python-yaml python-mako
+
+-----------------------------------------
+Generate blocks
+-----------------------------------------
+
+::
+
+    git clone https://github.com/pothosware/PothosLiquidDSP.git
+    cd PothosLiquidDSP
+    mkdir build
+    cd build
+    cmake ../
+    make -j8
+    sudo make install
