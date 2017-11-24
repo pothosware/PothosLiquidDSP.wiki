@@ -52,6 +52,9 @@ Build requirements
     #Ubuntu apt-get install instructions for additional requirements
     sudo apt-get install python-ply python-yaml python-mako
 
+    #--OR-- when building with python3...
+    sudo apt-get install python3-ply python3-yaml python3-mako
+
 -----------------------------------------
 Generate blocks
 -----------------------------------------
